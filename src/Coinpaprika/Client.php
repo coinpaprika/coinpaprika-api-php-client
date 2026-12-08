@@ -414,6 +414,10 @@ class Client
     /**
      * Get person details by ID
      *
+     * @deprecated The CoinPaprika API no longer serves GET /v1/people/{id}. Calls fail
+     *             with a 404 ResponseErrorException. This method will be removed in the
+     *             next major version. Use search() to find people.
+     *
      * @param string $personId
      * @return array
      */

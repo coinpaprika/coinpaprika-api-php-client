@@ -118,7 +118,6 @@ $client->getHistoricalByContract('eth-ethereum', '0xdac1...', ['start' => '2024-
 ```php
 $client->search('bitcoin');                          // Search
 $client->priceConverter(['base_currency_id' => 'btc-bitcoin', 'quote_currency_id' => 'usd-us-dollars', 'amount' => 1]);
-$client->getPersonById('vitalik-buterin');            // array (raw)
 $client->getTags();                                   // array (raw)
 $client->getTagById('blockchain-service');             // array (raw)
 $client->getKeyInfo();                                // KeyInfo (requires API key)

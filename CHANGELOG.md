@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Deprecated
+
+- **`Client::getPersonById()` is deprecated.** The CoinPaprika API no longer serves `GET /v1/people/{id}`: requests for it return 404, so every call throws `ResponseErrorException`. The method stays for now so existing code still loads, and will be removed in the next major version. `search()` still returns people through `Search::getPeople()`.
+
+### Removed
+
+- The `getPersonById()` line from the README and the person 404 check from `examples/smokeTest.php`, which hits the live API.
+
 ## [1.5.1] - 2026-10-21
 
 ### Fixed (security)

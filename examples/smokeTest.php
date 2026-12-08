@@ -117,11 +117,6 @@ expectException(
     ResponseErrorException::class,
     fn() => $client->getTickerByCoinId('this-coin-does-not-exist-xyz')
 );
-expectException(
-    'unknown person id -> ResponseErrorException (404)',
-    ResponseErrorException::class,
-    fn() => $client->getPersonById('this-person-does-not-exist-xyz')
-);
 
 if (!$apiKey) {
     expectException(
