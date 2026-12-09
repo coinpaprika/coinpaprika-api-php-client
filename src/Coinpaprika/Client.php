@@ -34,7 +34,7 @@ use Psr\Http\Message\ResponseInterface;
  */
 class Client
 {
-    const VERSION = '1.5.1';
+    const VERSION = '1.5.2';
 
     const BASE_URL = 'https://api.coinpaprika.com/%ver%/';
 

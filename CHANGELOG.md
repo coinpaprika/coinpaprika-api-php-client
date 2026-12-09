@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-09
+
 ### Deprecated
 
 - **`Client::getPersonById()` is deprecated.** The CoinPaprika API no longer serves `GET /v1/people/{id}`: requests for it return 404, so every call throws `ResponseErrorException`. The method stays for now so existing code still loads, and will be removed in the next major version. `search()` still returns people through `Search::getPeople()`.
