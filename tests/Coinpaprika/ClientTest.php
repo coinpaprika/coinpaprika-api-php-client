@@ -286,6 +286,7 @@ class ClientTest extends AbstractTestCase
         $client->getTickers();
 
         $this->assertSame('/v1/tickers', $mock->getLastRequest()->getUri()->getPath());
+        $this->assertSame('quotes=USD%2CBTC', $mock->getLastRequest()->getUri()->getQuery());
     }
 
     public function testGetTickerByCoinIdHitsPluralEndpoint(): void
@@ -295,6 +296,7 @@ class ClientTest extends AbstractTestCase
         $client->getTickerByCoinId('btc-bitcoin');
 
         $this->assertSame('/v1/tickers/btc-bitcoin', $mock->getLastRequest()->getUri()->getPath());
+        $this->assertSame('quotes=USD%2CBTC', $mock->getLastRequest()->getUri()->getQuery());
     }
 
     public function testUserAgentIncludesVersion(): void
