@@ -86,6 +86,11 @@ class Ticker
     private $lastUpdated;
 
     /**
+     * @var array
+     */
+    private $quotes = [];
+
+    /**
      * @return string
      */
     public function getName(): string
@@ -302,10 +307,50 @@ class Ticker
     }
 
     /**
-     * @param int $lastUpdated
+     * @param int|string $lastUpdated Unix timestamp or ISO 8601 date, as returned by the API
      */
-    public function setLastUpdated(int $lastUpdated): void
+    public function setLastUpdated(int|string $lastUpdated): void
     {
-        $this->lastUpdated = $lastUpdated;
+        $this->lastUpdated = is_numeric($lastUpdated)
+            ? (int) $lastUpdated
+            : (new \DateTimeImmutable($lastUpdated))->getTimestamp();
+    }
+
+    /**
+     * @return array Raw quotes, keyed by currency
+     */
+    public function getQuotes(): array
+    {
+        return $this->quotes;
+    }
+
+    /**
+     * Also fills the USD and BTC values exposed by the other getters.
+     *
+     * @param array $quotes
+     */
+    public function setQuotes(array $quotes): void
+    {
+        $this->quotes = $quotes;
+
+        if (isset($quotes['USD'])) {
+            $usd = $quotes['USD'];
+
+            $this->priceUSD = (float) $usd['price'];
+            $this->volume24hUSD = (int) $usd['volume_24h'];
+            $this->marketCapUSD = (int) $usd['market_cap'];
+            $this->percentChange1h = (float) $usd['percent_change_1h'];
+            $this->percentChange24h = (float) $usd['percent_change_24h'];
+            $this->percentChange7d = (float) $usd['percent_change_7d'];
+
+            // The API no longer returns the circulating supply.
+            $this->circulatingSupply = $this->priceUSD > 0
+                ? (int) round($this->marketCapUSD / $this->priceUSD)
+                : 0;
+        }
+
+        if (isset($quotes['BTC'])) {
+            $this->priceBTC = (float) $quotes['BTC']['price'];
+        }
     }
 }

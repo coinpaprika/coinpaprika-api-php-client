@@ -37,4 +37,6 @@ Coinpaprika\Model\Ticker:
       type: float
       serialized_name: percent_change_7d
     lastUpdated:
-      type: int
+      type: string
+    quotes:
+      type: array

@@ -40,6 +40,8 @@ class Client
 
     const PRO_BASE_URL = 'https://api-pro.coinpaprika.com/%ver%/';
 
+    private const TICKER_PARAMS = ['quotes' => 'USD,BTC'];
+
     /**
      * @var string
      */
@@ -126,7 +128,8 @@ class Client
     {
         $response = $this->sendRequest(
             Request::METHOD_GET,
-            $this->getEndpointUrl('tickers')
+            $this->getEndpointUrl('tickers'),
+            self::TICKER_PARAMS
         );
 
         return $this->response($response, sprintf('array<%s>', Ticker::class));
@@ -148,7 +151,8 @@ class Client
     {
         $response = $this->sendRequest(
             Request::METHOD_GET,
-            $this->getEndpointUrl(sprintf('tickers/%s', self::seg($id)))
+            $this->getEndpointUrl(sprintf('tickers/%s', self::seg($id))),
+            self::TICKER_PARAMS
         );
 
         return $this->response($response, Ticker::class);

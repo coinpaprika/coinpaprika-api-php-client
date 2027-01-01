@@ -6,6 +6,17 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `Ticker` getters work with the `/v1/tickers` response again. Prices, volume, market cap and percent changes are now read from the nested `quotes` object; before, these getters threw a `TypeError`. `getLastUpdated()` returns the full Unix timestamp instead of only the year.
+- `getCirculatingSupply()` is calculated as market cap divided by price, because the API no longer returns it.
+
+If you pass a `cacheDir`, clear it when upgrading. Cached serializer metadata does not know about `quotes`.
+
+### Added
+
+- `Ticker::getQuotes()` returns the raw quotes keyed by currency.
+
 ## [1.5.2] - 2026-12-09
 
 ### Deprecated

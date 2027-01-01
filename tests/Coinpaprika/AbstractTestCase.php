@@ -119,18 +119,23 @@ abstract class AbstractTestCase extends TestCase
             'id'        => 'my-coin',
             'name'      => 'MySuperCoin',
             'symbol'    => 'MSC',
-            'rank'      => '1',
-            'price_usd' => '6452.6115857',
-            'price_btc' => '1',
-            'volume_24h_usd' => '4173247439',
-            'market_cap_usd' => '111498463272',
-            'circulating_supply' => '100',
-            'total_supply' => '55',
-            'max_supply' => '20',
-            'percent_change_1h' => '-2.4',
-            'percent_change_24h' => '-0.01',
-            'percent_change_7d' => '2.55',
-            'last_updated' => '1537875087'
+            'rank'      => 1,
+            'total_supply' => 55,
+            'max_supply' => 20,
+            'last_updated' => '2018-09-25T11:31:27Z',
+            'quotes' => [
+                'USD' => [
+                    'price' => 6452.5,
+                    'volume_24h' => 4173247439.75,
+                    'market_cap' => 645250,
+                    'percent_change_1h' => -2.4,
+                    'percent_change_24h' => -0.01,
+                    'percent_change_7d' => 2.55
+                ],
+                'BTC' => [
+                    'price' => 1
+                ]
+            ]
         ];
     }
 
@@ -144,17 +149,18 @@ abstract class AbstractTestCase extends TestCase
         $this->assertEquals($expectedResponse['name'], $ticker->getName());
         $this->assertEquals($expectedResponse['symbol'], $ticker->getSymbol());
         $this->assertEquals($expectedResponse['rank'], $ticker->getRank());
-        $this->assertEquals($expectedResponse['price_usd'], $ticker->getPriceUSD());
-        $this->assertEquals($expectedResponse['price_btc'], $ticker->getPriceBTC());
-        $this->assertEquals($expectedResponse['volume_24h_usd'], $ticker->getVolume24hUSD());
-        $this->assertEquals($expectedResponse['market_cap_usd'], $ticker->getMarketCapUSD());
-        $this->assertEquals($expectedResponse['circulating_supply'], $ticker->getCirculatingSupply());
-        $this->assertEquals($expectedResponse['total_supply'], $ticker->getTotalSupply());
-        $this->assertEquals($expectedResponse['max_supply'], $ticker->getMaxSupply());
-        $this->assertEquals($expectedResponse['percent_change_1h'], $ticker->getPercentChange1h());
-        $this->assertEquals($expectedResponse['percent_change_24h'], $ticker->getPercentChange24h());
-        $this->assertEquals($expectedResponse['percent_change_7d'], $ticker->getPercentChange7d());
-        $this->assertEquals($expectedResponse['last_updated'], $ticker->getLastUpdated());
+        $this->assertSame(6452.5, $ticker->getPriceUSD());
+        $this->assertSame(1.0, $ticker->getPriceBTC());
+        $this->assertSame(4173247439, $ticker->getVolume24hUSD());
+        $this->assertSame(645250, $ticker->getMarketCapUSD());
+        $this->assertSame(100, $ticker->getCirculatingSupply());
+        $this->assertSame(55, $ticker->getTotalSupply());
+        $this->assertSame(20, $ticker->getMaxSupply());
+        $this->assertSame(-2.4, $ticker->getPercentChange1h());
+        $this->assertSame(-0.01, $ticker->getPercentChange24h());
+        $this->assertSame(2.55, $ticker->getPercentChange7d());
+        $this->assertSame(1537875087, $ticker->getLastUpdated());
+        $this->assertSame($expectedResponse['quotes'], $ticker->getQuotes());
     }
 
     /**
